@@ -36,6 +36,8 @@ Korak 4 počinje tek kada su svi dokumenti pročitani.
 
 ### Prioritet
 1. Knjižno odobrenje je uvek `MANUAL_REVIEW`. Limiti se na njega ne primenjuju.
+   Isto važi za nepouzdane podatke (neuspeo AI poziv, neispravna ili nepotvrđena vrednost, druga
+   valuta): prekršaj izračunat iz njih nije jasan prekršaj.
 2. Zatim svaki jasan prekršaj daje `REJECTED`, i kada postoji razlog za ručnu proveru.
 3. Zatim svaki razlog za ručnu proveru daje `MANUAL_REVIEW`.
 4. Inače `APPROVED`.
