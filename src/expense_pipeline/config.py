@@ -26,6 +26,7 @@ class AISettings:
 class Policy:
     currency: str
     amount_tolerance: Decimal
+    event_margin_hours: int
     meal: Decimal
     meal_with_client: Decimal
     accommodation_per_night: Decimal
@@ -49,9 +50,10 @@ def load_policy(path: Path) -> Policy:
         return Policy(
             currency=raw["currency"],
             amount_tolerance=Decimal(raw["amount_tolerance"]),
+            event_margin_hours=int(raw["event_margin_hours"]),
             **limits,
         )
     except OSError as error:
         raise FatalError(f"Cannot read the expense policy {path}: {error.strerror}") from error
-    except (tomllib.TOMLDecodeError, KeyError, TypeError, InvalidOperation) as error:
+    except (tomllib.TOMLDecodeError, KeyError, TypeError, ValueError, InvalidOperation) as error:
         raise FatalError(f"The expense policy {path} is not valid: {error!r}") from error

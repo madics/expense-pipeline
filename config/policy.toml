@@ -1,6 +1,8 @@
 # Expense policy limits. All amounts are in EUR and are inclusive upper bounds.
 currency = "EUR"
 amount_tolerance = "0.01"
+# How far from the usual hours of the stated event an expense may be before a person checks it.
+event_margin_hours = 3
 
 [limits]
 meal = "30.00"

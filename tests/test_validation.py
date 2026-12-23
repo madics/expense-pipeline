@@ -26,6 +26,7 @@ def test_confirmed_facts_have_no_findings(policy):
         ({"issue_date": None}, {"missing_date"}),
         ({"issue_date": date(2026, 12, 9)}, {"future_date", "unconfirmed_values"}),
         ({"issue_date": date(212, 2, 12)}, {"unconfirmed_values"}),
+        ({"issue_time": "03:10"}, {"unconfirmed_values"}),
         ({"document_number": "999/2026"}, {"unconfirmed_values"}),
         ({"client_name": "Invented Ltd"}, {"unconfirmed_values"}),
     ],

@@ -6,6 +6,7 @@ Everything here is pure: the same facts always give the same findings and decisi
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
+from datetime import time
 from decimal import Decimal
 
 from .config import Policy
@@ -35,6 +36,7 @@ def evaluate(claim: Claim, facts: DocumentFacts, policy: Policy) -> list[Finding
         *findings,
         *_check_non_reimbursable(facts),
         *_check_purpose(facts),
+        *_check_event_time(facts, policy),
         *_check_meal(facts, policy),
         *_check_accommodation(facts, policy),
         *_check_purchases(facts, policy),
@@ -110,10 +112,7 @@ def _check_non_reimbursable(facts: DocumentFacts) -> list[Finding]:
 
 def _check_purpose(facts: DocumentFacts) -> list[Finding]:
     findings = []
-    only_public_transport = bool(facts.items) and all(
-        item.transport_kind == "public" for item in facts.items
-    )
-    if not facts.purpose_is_clear and not only_public_transport:
+    if not facts.purpose_is_clear and not _is_public_transport(facts):
         findings.append(
             _reject(
                 "unclear_purpose", "neither the claim nor the document shows a business purpose"
@@ -137,6 +136,35 @@ def _check_purpose(facts: DocumentFacts) -> list[Finding]:
             )
         )
     return findings
+
+
+def _is_public_transport(facts: DocumentFacts) -> bool:
+    return bool(facts.items) and all(item.transport_kind == "public" for item in facts.items)
+
+
+def _check_event_time(facts: DocumentFacts, policy: Policy) -> list[Finding]:
+    """Compare the printed time with the usual hours of the event the employee named."""
+    event, printed = facts.stated_event, facts.issue_time
+    if not event or not printed or _is_public_transport(facts):
+        return []
+    margin, day = policy.event_margin_hours * 60, 24 * 60
+    start = _minutes(event.usual_start)
+    duration = (_minutes(event.usual_end) - start) % day
+    # Measured from the earliest acceptable minute, so ranges may cross midnight.
+    if (_minutes(printed) - (start - margin)) % day <= duration + 2 * margin:
+        return []
+    return [
+        _review(
+            "unusual_time",
+            f"the document is from {printed:%H:%M}, which is unusual for the stated purpose "
+            f"({_clause(event.name)})",
+            "with the employee that the expense was for business",
+        )
+    ]
+
+
+def _minutes(value: time) -> int:
+    return value.hour * 60 + value.minute
 
 
 def _check_meal(facts: DocumentFacts, policy: Policy) -> list[Finding]:

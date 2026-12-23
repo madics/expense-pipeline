@@ -7,7 +7,7 @@ printed value is in it, so it can confirm or contradict what the model returned.
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, time
 from decimal import Decimal
 
 from .config import Policy
@@ -94,6 +94,8 @@ def _check_against_text(claim: Claim, facts: DocumentFacts, text: str) -> list[F
         unconfirmed.append("document number")
     if facts.issue_date and not _has_date(facts.issue_date, normalized):
         unconfirmed.append("document date")
+    if facts.issue_time and not _has_time(facts.issue_time, normalized):
+        unconfirmed.append("document time")
     client = normalize(facts.client_name or "")
     if client and client not in normalized and client not in normalize(claim.description):
         unconfirmed.append("client name")
@@ -116,6 +118,11 @@ def _has_amount(amount: Decimal, text: str) -> bool:
     variants = {plain, plain.replace(".", ","), grouped, swapped}
     pattern = "|".join(re.escape(variant) for variant in variants)
     return re.search(rf"(?<![\d.,])(?:{pattern})(?!\d)", text) is not None
+
+
+def _has_time(value: time, normalized_text: str) -> bool:
+    printed = {f"{value:%H %M}", f"{value.hour} {value:%M}"}
+    return any(f" {variant} " in f" {normalized_text} " for variant in printed)
 
 
 def _has_date(value: date, normalized_text: str) -> bool:

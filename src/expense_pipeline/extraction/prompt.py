@@ -48,13 +48,16 @@ the description is generic and the document does not explain what was bought or 
 what the description says was bought. Extra lines that belong to the same trip, and more or \
 less detail, still match.
 - mismatch_reason: one short English sentence when matches_description is false, otherwise null.
-- time_and_place_assessment: one short English sentence on whether the printed time and place \
-are plausible for the stated purpose. Say so if they are not printed.
-- suspicious_circumstances: one short English sentence when that assessment shows a concrete \
-conflict, for example an activity that needs other people to be at work but takes place in the \
-middle of the night; otherwise null. Early departures, evening meals on trips, weekends alone, \
-missing details, high prices, alcohol, the type of seller and differences already covered by \
-mismatch_reason are not suspicious.
+- stated_event: the event with other people, or the meal, that the employee says the expense \
+was for, such as a meeting, a presentation or a lunch. For a ride to an event, give the event and \
+not the ride. usual_start and usual_end are the hours between which such events generally happen, \
+from general knowledge and regardless of the time printed on the document. Null when the \
+description names no such event, for example for purchases, subscriptions, overnight stays or \
+travel as such.
+- suspicious_circumstances: one short English sentence when a specific printed detail other than \
+the time of day contradicts the stated purpose, such as a place that does not fit it; otherwise \
+null. Weekends, missing details, high prices, alcohol, the type of seller and differences already \
+covered by mismatch_reason are not suspicious.
 """
 
 

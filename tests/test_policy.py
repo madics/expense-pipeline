@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from conftest import make_claim, make_facts, make_item
 
-from expense_pipeline.models import Category, Decision, Finding
+from expense_pipeline.models import Category, Decision, Finding, StatedEvent
 from expense_pipeline.policy import choose_category, decide, evaluate
 
 APPROVED, REJECTED, REVIEW = Decision.APPROVED, Decision.REJECTED, Decision.MANUAL_REVIEW
@@ -132,3 +132,24 @@ def test_same_facts_give_the_same_findings(policy):
     facts = make_facts(make_item("95.00"), client_name="Client Ltd")
     claim = make_claim(str(Decimal("90")))
     assert evaluate(claim, facts, policy) == evaluate(claim, facts, policy)
+
+
+@pytest.mark.parametrize(
+    ("usual", "printed", "expected"),
+    [
+        (("08:00", "18:00"), "05:00", APPROVED),
+        (("08:00", "18:00"), "04:59", REVIEW),
+        (("08:00", "18:00"), "21:00", APPROVED),
+        (("08:00", "18:00"), "21:01", REVIEW),
+        (("20:00", "02:00"), "04:30", APPROVED),
+        (("20:00", "02:00"), "12:00", REVIEW),
+        (("00:00", "23:59"), "03:00", APPROVED),
+        (("08:00", "18:00"), None, APPROVED),
+    ],
+)
+def test_time_is_compared_with_the_usual_hours_of_the_event(policy, usual, printed, expected):
+    event = StatedEvent(name="meeting", usual_start=usual[0], usual_end=usual[1])
+    taxi = make_item("10.00", Category.TRANSPORT, transport_kind="taxi")
+    bus = make_item("10.00", Category.TRANSPORT, transport_kind="public")
+    assert review(policy, make_facts(taxi, stated_event=event, issue_time=printed))[0] is expected
+    assert review(policy, make_facts(bus, stated_event=event, issue_time=printed))[0] is APPROVED
