@@ -3,7 +3,7 @@ name = "expense-pipeline"
 version = "0.1.0"
 description = "AI-assisted pipeline that reviews employee expense claims"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "openai>=2.0",
     "pydantic>=2.10",

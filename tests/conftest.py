@@ -44,6 +44,7 @@ def make_facts(*items: LineItem, **changes) -> DocumentFacts:
         "purpose_is_clear": True,
         "matches_description": True,
         "mismatch_reason": None,
+        "time_and_place_assessment": "Plausible.",
         "suspicious_circumstances": None,
     }
     return DocumentFacts(**(values | changes))

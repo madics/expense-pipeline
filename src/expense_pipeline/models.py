@@ -54,7 +54,7 @@ class DocumentFacts(_Extracted):
 
     issuer: str
     document_number: str | None
-    issue_date: date | None
+    issue_date: date | None = Field(description="YYYY-MM-DD with a four-digit year")
     issue_time: str | None = Field(description="HH:MM, or null when not printed")
     document_kind: Literal["invoice", "receipt", "ticket", "credit_note", "other"]
     currency: str = Field(description="ISO 4217 code")
@@ -65,6 +65,7 @@ class DocumentFacts(_Extracted):
     purpose_is_clear: bool
     matches_description: bool
     mismatch_reason: str | None
+    time_and_place_assessment: str
     suspicious_circumstances: str | None
 
 
