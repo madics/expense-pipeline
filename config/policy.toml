@@ -1,0 +1,10 @@
+# Expense policy limits. All amounts are in EUR and are inclusive upper bounds.
+currency = "EUR"
+amount_tolerance = "0.01"
+
+[limits]
+meal = "30.00"
+meal_with_client = "80.00"
+accommodation_per_night = "120.00"
+# Applies to the combined total of equipment, software and services.
+purchases = "200.00"
