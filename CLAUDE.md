@@ -5,6 +5,15 @@ Python aplikacija za komandnu liniju: čita `claims.csv` i PDF dokumente, pa pra
 Obavezna pravila iz zadatka: @docs/pravila-resenja.md
 Pravila ispod ih dopunjuju tamo gde zadatak nije određen. Ako su u sukobu, važi zadatak.
 
+## Goal
+
+Zameniti ručni pregled prijava pouzdanim odlukama koje čovek može da proveri.
+
+- Svaki zahtev dobija tačno jedan ispravan red u `results.csv`.
+- Najskuplja greška je pogrešan `APPROVED`. Kad podaci nisu pouzdani, ide `MANUAL_REVIEW`.
+- `MANUAL_REVIEW` nije zamena za odluku: svaki mora imati konkretan razlog.
+- Iste izdvojene činjenice uvek daju istu odluku.
+
 ## Osnovni princip
 
 - AI čita i tumači dokument. Kod primenjuje pravila i donosi odluku.
@@ -66,6 +75,34 @@ Korak 4 počinje tek kada su svi dokumenti pročitani.
 - Ako poziv ne uspe ni posle ponovnih pokušaja, zahtev dobija `MANUAL_REVIEW`, a obrada se nastavlja.
 - Tada su kategorija `other` i iznos iz prijave, a obrazloženje to jasno navodi.
 
+## Parsiranje i validacija podataka
+
+- `claims.csv` se čita kao UTF-8. Proveravaju se kolone, jedinstven ID, datum i iznos.
+- Novac je `Decimal`, nikada `float`. Zaokružuje se na dve decimale, `ROUND_HALF_UP`.
+- Datumi se normalizuju na `YYYY-MM-DD`.
+- AI odgovor prolazi proveru šeme, pa proveru smisla: zbir stavki, znak iznosa, datum, broj noći > 0.
+- Za poređenje duplikata normalizuju se razmaci, velika slova i interpunkcija.
+- Neispravna vrednost se ne ispravlja prećutno: beleži se i ide na `MANUAL_REVIEW`.
+
+## Error handling i retry
+
+| Greška | Postupak |
+|---|---|
+| Nema `claims.csv`, kolona ili API ključa | Prekid pre obrade, uz jasnu poruku |
+| Dupliran ID u `claims.csv` | Prekid pre obrade, uz poruku koji ID se ponavlja |
+| 401, 403, nepostojeći model, potrošena kvota | Prekid bez ponavljanja, uz jasnu poruku |
+| 429 zbog limita, 5xx, timeout, prekid veze | Do 5 pokušaja: eksponencijalno čekanje + jitter, uz poštovanje `Retry-After` |
+| Neispravan JSON ili šema | Jedan ponovni pokušaj sa opisom greške, pa `MANUAL_REVIEW` |
+| Model odbije ili prekine odgovor | Jedan ponovni pokušaj, pa `MANUAL_REVIEW` |
+| PDF ne postoji ili je oštećen | `MANUAL_REVIEW` samo za taj zahtev |
+
+- Ponovni pokušaji se računaju u limit zahteva u minuti. Retry iz SDK-a je isključen, da se ne duplira.
+- Uspešni odgovori se keširaju po sadržaju PDF-a, opisu prijave, modelu, promptu i šemi.
+- Keš je u lokalnom folderu `.cache/`, koji ne ide u repo jer sadrži podatke iz dokumenata.
+- Kod prekida usred obrade `results.csv` se ne pravi. Sledeće pokretanje nastavlja iz keša.
+- `results.csv` se piše u privremeni fajl i zamenjuje tek posle završne provere.
+- Log sadrži ID, pokušaj i vrstu greške, bez ključa i sadržaja dokumenta.
+
 ## Tehnička pravila
 
 - AI provider je OpenAI. Podešavanja su `OPENAI_API_KEY` i `OPENAI_MODEL` iz `.env`.
@@ -87,3 +124,12 @@ Korak 4 počinje tek kada su svi dokumenti pročitani.
 
 - Pravila odlučivanja imaju unit testove bez API poziva, uključujući granice 30, 80, 120 i 200 EUR.
 - Pre predaje: svi testovi prolaze, a `results.csv` je iz stvarnog pokretanja.
+
+## Evaluation
+
+- Očekivani rezultati su u `eval/expected.csv`. Pipeline ih nikada ne čita, čita ih samo evaluacija.
+- Oznake su naša ručna procena po pravilima, a ne zvanično rešenje.
+- Meri se: tačnost odluke, kategorije i iznosa, broj pogrešnih `APPROVED` i udeo `MANUAL_REVIEW`.
+- Prag: 0 pogrešnih `APPROVED`, 100% iznosa, najmanje 95% odluka i kategorija.
+- Svako odstupanje se pregleda. Menja se opšte pravilo ili prompt, nikada izuzetak za jedan dokument.
+- Posle promene prompta, modela ili šeme evaluacija se pokreće bez keša, 3 puta, i proverava se stabilnost.
