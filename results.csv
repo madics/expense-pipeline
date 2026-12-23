@@ -1,41 +1,41 @@
 id,category,amount_eur,decision,reasoning
 1,meal,22.00,REJECTED,"Alcohol cannot be reimbursed (Draft beer 0.5 l, Plum brandy 0.03 l)."
 2,software,480.00,MANUAL_REVIEW,"Equipment, software and services total 480.00 EUR, above the 200.00 EUR automatic approval limit. The reviewer should check that the purchase was needed and approved by the budget owner."
-3,accommodation,110.00,APPROVED,The 110.00 EUR accommodation expense matches the document and is within policy. Purpose: Hotel stay for a conference in Belgrade.
+3,accommodation,110.00,APPROVED,The 110.00 EUR accommodation expense matches the document and is within policy. Purpose: One-night hotel stay in Belgrade for a conference.
 4,meal,60.00,APPROVED,The 60.00 EUR meal expense matches the document and is within policy. Purpose: Lunch with client Omega Ltd.
 5,services,150.00,APPROVED,The 150.00 EUR services expense matches the document and is within policy. Purpose: Conference room rental for a client presentation.
 6,meal,25.00,APPROVED,The 25.00 EUR meal expense matches the document and is within policy. Purpose: Workday lunch.
 7,software,80.00,APPROVED,The 80.00 EUR software expense matches the document and is within policy. Purpose: Project management software license.
 8,meal,18.00,MANUAL_REVIEW,The same document was also submitted in claim 23. The reviewer should check claim 23 and reimburse the document at most once.
 9,meal,95.00,REJECTED,95.00 EUR exceeds the 80.00 EUR limit for a meal with a client.
-10,equipment,90.00,REJECTED,"Personal expenses cannot be reimbursed (Wireless game controller, Video game, sports simulation)."
+10,equipment,90.00,REJECTED,"Personal expenses cannot be reimbursed (Wireless game controller, Video game, sports simulation); neither the claim nor the document shows a business purpose."
 11,services,60.00,REJECTED,Neither the claim nor the document shows a business purpose.
-12,equipment,200.00,APPROVED,The 200.00 EUR equipment expense matches the document and is within policy. Purpose: Purchase of a keyboard and mouse for work use.
+12,equipment,200.00,APPROVED,The 200.00 EUR equipment expense matches the document and is within policy. Purpose: Purchase of a keyboard and mouse.
 13,transport,10.00,REJECTED,The claimed 30.00 EUR does not match the 10.00 EUR on the document.
 14,software,49.00,APPROVED,The 49.00 EUR software expense matches the document and is within policy. Purpose: One-time UI icon pack license.
 15,equipment,-20.00,MANUAL_REVIEW,The document is a credit note for -20.00 EUR. The reviewer should check that the original expense was reimbursed and the refund is booked against it.
-16,accommodation,115.00,APPROVED,The 115.00 EUR accommodation expense matches the document and is within policy. Purpose: Single-night hotel accommodation in Vienna for a trade fair.
+16,accommodation,115.00,APPROVED,The 115.00 EUR accommodation expense matches the document and is within policy. Purpose: Accommodation in Vienna for a trade fair.
 17,accommodation,140.00,APPROVED,The 140.00 EUR accommodation expense matches the document and is within policy. Purpose: Business trip to Belgrade for one night.
 18,equipment,450.00,MANUAL_REVIEW,"Equipment, software and services total 450.00 EUR, above the 200.00 EUR automatic approval limit. The reviewer should check that the purchase was needed and approved by the budget owner."
 19,meal,24.80,APPROVED,The 24.80 EUR meal expense matches the document and is within policy. Purpose: Lunch with client.
-20,transport,14.00,APPROVED,The 14.00 EUR transport expense matches the document and is within policy. Purpose: Taxi ride to a meeting with a client.
+20,transport,14.00,APPROVED,The 14.00 EUR transport expense matches the document and is within policy. Purpose: Taxi ride to meet with a client.
 21,services,40.00,MANUAL_REVIEW,The same document was also submitted in claim 25. The reviewer should check claim 25 and reimburse the document at most once.
 22,accommodation,300.00,REJECTED,Accommodation at 150.00 EUR per night exceeds the 120.00 EUR limit.
 23,meal,18.00,MANUAL_REVIEW,The same document was also submitted in claim 8. The reviewer should check claim 8 and reimburse the document at most once.
 24,transport,9.00,APPROVED,The 9.00 EUR transport expense matches the document and is within policy. Purpose: Airport bus to city centre in Budapest.
 25,services,40.00,MANUAL_REVIEW,The same document was also submitted in claim 21. The reviewer should check claim 21 and reimburse the document at most once.
 26,services,150.00,APPROVED,The 150.00 EUR services expense matches the document and is within policy. Purpose: Online course and technical book.
-27,services,100.00,APPROVED,The 100.00 EUR services expense matches the document and is within policy. Purpose: Contract translation for a client.
+27,services,100.00,APPROVED,The 100.00 EUR services expense matches the document and is within policy. Purpose: Contract translation services.
 28,meal,40.00,REJECTED,40.00 EUR exceeds the 30.00 EUR limit for a meal without a named client.
 29,other,45.00,REJECTED,Neither the claim nor the document shows a business purpose.
 30,equipment,530.00,MANUAL_REVIEW,"Equipment, software and services total 530.00 EUR, above the 200.00 EUR automatic approval limit. The reviewer should check that the purchase was needed and approved by the budget owner."
-31,services,35.00,APPROVED,The 35.00 EUR services expense matches the document and is within policy. Purpose: Day pass for coworking space in Ljubljana.
+31,services,35.00,APPROVED,The 35.00 EUR services expense matches the document and is within policy. Purpose: Coworking space day pass in Ljubljana.
 32,transport,12.00,APPROVED,The 12.00 EUR transport expense matches the document and is within policy. Purpose: Bus travel to Belgrade for a client meeting.
-33,transport,12.00,APPROVED,The 12.00 EUR transport expense matches the document and is within policy. Purpose: Taxi ride for a business meeting.
-34,equipment,150.00,APPROVED,The 150.00 EUR equipment expense matches the document and is within policy. Purpose: Purchase of a work monitor.
+33,transport,12.00,MANUAL_REVIEW,"The document is from 03:10, which is unusual for the stated purpose (business meeting). The reviewer should check with the employee that the expense was for business."
+34,equipment,150.00,APPROVED,The 150.00 EUR equipment expense matches the document and is within policy. Purpose: Purchase of a monitor for work.
 35,software,-12.00,MANUAL_REVIEW,The document is a credit note for -12.00 EUR. The reviewer should check that the original expense was reimbursed and the refund is booked against it.
 36,services,120.00,APPROVED,The 120.00 EUR services expense matches the document and is within policy. Purpose: Workshop room rental for a team workshop.
-37,transport,59.90,APPROVED,The 59.90 EUR transport expense matches the document and is within policy. Purpose: Train travel from Berlin to Hamburg for a client visit.
-38,software,12.00,APPROVED,The 12.00 EUR software expense matches the document and is within policy. Purpose: Monthly license for a note-taking tool.
+37,transport,59.90,APPROVED,The 59.90 EUR transport expense matches the document and is within policy. Purpose: Train travel for a client visit in Hamburg.
+38,software,12.00,APPROVED,The 12.00 EUR software expense matches the document and is within policy. Purpose: Monthly note-taking software subscription.
 39,transport,30.00,APPROVED,The 30.00 EUR transport expense matches the document and is within policy. Purpose: Monthly city transport pass.
-40,meal,6.00,APPROVED,The 6.00 EUR meal expense matches the document and is within policy. Purpose: Breakfast on a business trip.
+40,meal,6.00,APPROVED,The 6.00 EUR meal expense matches the document and is within policy. Purpose: Breakfast during a business trip.
