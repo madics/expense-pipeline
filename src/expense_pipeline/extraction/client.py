@@ -21,6 +21,8 @@ from .retry import RateLimiter, TransientError, call_with_retry
 logger = logging.getLogger(__name__)
 
 REQUEST_TIMEOUT = 60.0
+# Without reasoning the model labels the same item differently from run to run.
+REASONING_EFFORT = "low"
 QUOTA_CODES = {"insufficient_quota", "billing_hard_limit_reached"}
 SCHEMA = DocumentFacts.model_json_schema()
 
@@ -51,7 +53,12 @@ class OpenAIExtractor:
 
     def extract(self, claim_id: str, document: Document, description: str) -> DocumentFacts:
         key = FactsCache.key(
-            self._model, SYSTEM_PROMPT, json.dumps(SCHEMA), document.content, description
+            self._model,
+            REASONING_EFFORT,
+            SYSTEM_PROMPT,
+            json.dumps(SCHEMA),
+            document.content,
+            description,
         )
         if self._cache and (cached := self._cache.get(key)):
             logger.info("Claim %s: facts loaded from cache", claim_id)
@@ -104,6 +111,7 @@ class OpenAIExtractor:
                 instructions=SYSTEM_PROMPT,
                 input=[{"role": "user", "content": content}],
                 text={"format": output_format},
+                reasoning={"effort": REASONING_EFFORT},
                 store=False,
             )
         except openai.APIError as error:

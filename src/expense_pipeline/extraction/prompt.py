@@ -24,12 +24,13 @@ Categories, based on what was bought and not on the seller's name or type of bus
 - accommodation: overnight stays only.
 - equipment: physical devices, hardware and other durable goods.
 - software: licenses, subscriptions and digital assets.
-- services: work or access provided by others, such as courses, translation, printing, \
-installation, and rental of meeting rooms, venues or workspaces.
+- services: work or access provided by others, such as courses and training on any subject, \
+translation, printing, installation, and rental of meeting rooms, venues or workspaces.
 - other: anything else, or when the line does not reveal what was bought.
 
 Line item flags
-- is_alcohol: true for any alcoholic drink, in any language.
+- is_alcohol: true for any alcoholic drink, including beer, wine and spirits, in any language. \
+Judge every line separately.
 - is_personal: true when the item by its nature serves private use or entertainment and not \
 work, whatever the description claims. Ordinary meals, travel and work tools are not personal.
 - transport_kind: public for bus, train, tram, metro, ferry or a transit pass; taxi for taxi \
